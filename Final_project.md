@@ -1,1 +1,10 @@
-Welcome to the final_project_android wiki!
+# UNIFY
+### Function การทำงาน
+
+- Login เข้าสู่ระบบผ่าน Facebook
+- สร้าง New Trip เพื่อทำการนัดเพื่อนหรือบันทึกความจำ
+- ดูรายละเอียดข้อมูลและเพื่อนที่เข้าร่วม Trip
+- ทำการแก้ไขข้อมูล Trip ได้
+- ทำการลบข้อมูล Trip ได้
+- Invite a friend to join trip.
+- Find a trip to join trip.
