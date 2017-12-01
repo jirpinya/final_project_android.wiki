@@ -111,14 +111,6 @@
       "imagePath" : "https://scontent.xx.fbcdn.net/v/t1.0-1/c0.0.100.100/p100x100/20770409_1483286675091340_7981822781511367750_n.jpg?oh=e18a2c479cf40e1309df8b9219c3322b&oe=5AABD686",
       "name" : "Fiat Thunya",
       "status" : "join"
-    },
-    "-L-BApDUU3Tkqb2eKSZb" : {
-      "id_Companions" : "-L-BApDUU3Tkqb2eKSZb",
-      "id_Trip" : "-L-B5ElLdHTGo0dJtFyq",
-      "id_User" : "guiflddysgupyhigFFEJur",
-      "imagePath" : "https://6.viki.io/image/699ff3689c254f09a6a4554d017549fa.jpeg?x=b&a=0x0&s=460x268&e=t&f=t&cb=1",
-      "name" : "Suzy",
-      "status" : "join"
     }
   }
 }
@@ -144,16 +136,6 @@
       "id_User" : "CzRsjOTmf9Qumqs9ErhkESZmkke2",
       "imageUrl" : "https://scontent.xx.fbcdn.net/v/t1.0-1/p100x100/21430348_1636024076431946_7265396762728228322_n.jpg?oh=fb1a9e5f6303e613f9cdc69ca25c3c8a&oe=5A6B32E9",
       "name" : "Jirapinya Eamsangchanchai"
-    },
-    "agishdnwogwGyownGOF" : {
-      "id_User" : "agishdnwogwGyownGOF",
-      "imageUrl" : "https://www.allkpop.com/upload/2017/07/af_org/30203827/lee-jong-suk.jpg",
-      "name" : "Jong Suk"
-    },
-    "gPuIQfoMzoRPVrNCWYC5L9x81X02" : {
-      "id_User" : "gPuIQfoMzoRPVrNCWYC5L9x81X02",
-      "imageUrl" : "https://scontent.xx.fbcdn.net/v/t1.0-1/p100x100/11666109_813939508721688_2535694745102888144_n.jpg?oh=7e196591cc1ebde7937111830390c0b0&oe=5A8C0DBC",
-      "name" : "B'Bell Kung Desu"
     }
 }
 ```
