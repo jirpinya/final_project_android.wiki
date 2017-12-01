@@ -46,41 +46,122 @@
 ## ![](https://github.com/jirpinya/final_project_android/blob/master/screenshot/Invite%20Friend.png)
 
 ## API
-LOGIN FACEBOOK 
-```java
-        loginButton = (LoginButton) findViewById(R.id.login_button);
-        loginButton.setReadPermissions(Collections.singletonList("email"));
-
-        loginButton.registerCallback(callbackManager, new FacebookCallback<LoginResult>() {
-            @Override
-            public void onSuccess(LoginResult loginResult) {
-                handleFacebookAccessToken(loginResult.getAccessToken());
-            }
-
-            @Override
-            public void onCancel() {
-            }
-
-            @Override
-            public void onError(FacebookException e) {
-            }
-        });
+### FIREBASE
+1. ใช้เพื่อดึงข้อมูล Trip ทั้งหมด
+- URL: https://unify-938ee.firebaseio.com/trips.json<br>
+- Request example :<br>
+- Response example :
+```json
+{
+ "trips" : {
+    "-L-B5ElLdHTGo0dJtFyq" : {
+      "beginDate" : "28/11/2017",
+      "description" : "ไปเที่ยวกันนะๆ",
+      "endDate" : "1/0/2018",
+      "id_Trip" : "-L-B5ElLdHTGo0dJtFyq",
+      "id_User" : "CzRsjOTmf9Qumqs9ErhkESZmkke2",
+      "imagePath" : "https://firebasestorage.googleapis.com/v0/b/unify-938ee.appspot.com/o/images%2F-L-B5ElLdHTGo0dJtFyq.png?alt=media&token=35eeb559-073b-4d65-a201-eba28c7b07cc",
+      "latitude" : "33.5903547",
+      "location" : "ฟุกุโอะกะ",
+      "longitude" : "130.4017155",
+      "name" : "Fukuoka Trip",
+      "time" : "17:45",
+      "userID: 1e2gYfF2beZTdoKaROY8PuS5uE23" : "join",
+      "userID: CzRsjOTmf9Qumqs9ErhkESZmkke2" : "join",
+      "userID: agishdnwogwGyownGOF" : "join",
+      "userID: guiflddysgupyhigFFEJur" : "join"
+    },
+    "-L-BBtm6MdlZx4z-CiPu" : {
+      "beginDate" : "14/11/2017",
+      "description" : "ไปเที่ยวๆๆ",
+      "endDate" : "15/11/2017",
+      "id_Trip" : "-L-BBtm6MdlZx4z-CiPu",
+      "id_User" : "1e2gYfF2beZTdoKaROY8PuS5uE23",
+      "imagePath" : "https://firebasestorage.googleapis.com/v0/b/unify-938ee.appspot.com/o/images%2F-L-BBtm6MdlZx4z-CiPu.png?alt=media&token=03db290c-8b2d-4e54-9594-32b5515dffae",
+      "latitude" : "12.9274258",
+      "location" : "Pattaya Walking Street",
+      "longitude" : "100.8746721",
+      "name" : "Pattaya Trip",
+      "time" : "16:10",
+      "userID: 1e2gYfF2beZTdoKaROY8PuS5uE23" : "join",
+      "userID: guiflddysgupyhigFFEJur" : "join"
+    }
+  }
 ```
-GoogleMap
-```java
-    @Override
-    public void onMapReady(GoogleMap googleMap) {
-        mGoogleMap = googleMap;
-        googleMap.setMapType(GoogleMap.MAP_TYPE_NORMAL);
-
-        if(latitude != null & longitude != null) {
-            goToLocation(lat, lng);
-        }
+2. ใช้เพื่อดึงข้อมูล Companions ทั้งหมด
+- URL: https://unify-938ee.firebaseio.com/companions.json<br>
+- Request example :<br>
+- Response example :
+```json
+{
+  "companions" : {
+    "-L-B5ElMmqwVXECAX9Oc" : {
+      "id_Companions" : "-L-B5ElMmqwVXECAX9Oc",
+      "id_Trip" : "-L-B5ElLdHTGo0dJtFyq",
+      "id_User" : "CzRsjOTmf9Qumqs9ErhkESZmkke2",
+      "imagePath" : "https://scontent.xx.fbcdn.net/v/t1.0-1/p100x100/21430348_1636024076431946_7265396762728228322_n.jpg?oh=fb1a9e5f6303e613f9cdc69ca25c3c8a&oe=5A6B32E9",
+      "name" : "Jirapinya Eamsangchanchai",
+      "status" : "owner"
+    },
+    "-L-BAkPTiZW_6th58XSk" : {
+      "id_Companions" : "-L-BAkPTiZW_6th58XSk",
+      "id_Trip" : "-L-B5ElLdHTGo0dJtFyq",
+      "id_User" : "1e2gYfF2beZTdoKaROY8PuS5uE23",
+      "imagePath" : "https://scontent.xx.fbcdn.net/v/t1.0-1/c0.0.100.100/p100x100/20770409_1483286675091340_7981822781511367750_n.jpg?oh=e18a2c479cf40e1309df8b9219c3322b&oe=5AABD686",
+      "name" : "Fiat Thunya",
+      "status" : "join"
+    },
+    "-L-BApDUU3Tkqb2eKSZb" : {
+      "id_Companions" : "-L-BApDUU3Tkqb2eKSZb",
+      "id_Trip" : "-L-B5ElLdHTGo0dJtFyq",
+      "id_User" : "guiflddysgupyhigFFEJur",
+      "imagePath" : "https://6.viki.io/image/699ff3689c254f09a6a4554d017549fa.jpeg?x=b&a=0x0&s=460x268&e=t&f=t&cb=1",
+      "name" : "Suzy",
+      "status" : "join"
     }
-
-    private void goToLocation(double lat, double lng) {
-        mGoogleMap.addMarker(new MarkerOptions().position(new LatLng(lat, lng)));
-        CameraPosition Liberty = CameraPosition.builder().target(new LatLng(lat, lng)).zoom(16).bearing(0).tilt(45).build();
-        mGoogleMap.moveCamera(CameraUpdateFactory.newCameraPosition(Liberty));
+  }
+```
+3. ใช้เพื่อดึงข้อมูล Users ทั้งหมด
+- URL: https://unify-938ee.firebaseio.com/users.json<br>
+- Request example :<br>
+- Response example :
+```json
+{
+  "users" : {
+    "1e2gYfF2beZTdoKaROY8PuS5uE23" : {
+      "id_User" : "1e2gYfF2beZTdoKaROY8PuS5uE23",
+      "imageUrl" : "https://scontent.xx.fbcdn.net/v/t1.0-1/c0.0.100.100/p100x100/20770409_1483286675091340_7981822781511367750_n.jpg?oh=e18a2c479cf40e1309df8b9219c3322b&oe=5AABD686",
+      "name" : "Fiat Thunya"
+    },
+    "AwmSnGDtyna3DfkzTtirScwp1sP2" : {
+      "id_User" : "AwmSnGDtyna3DfkzTtirScwp1sP2",
+      "imageUrl" : "https://scontent.xx.fbcdn.net/v/t1.0-1/p100x100/23130785_1984459331836609_9173247540408585665_n.jpg?oh=1a1c484cda348552ecfc01fa36d0bf9f&oe=5AD0724D",
+      "name" : "Nathapath Mangkorn"
+    },
+    "CzRsjOTmf9Qumqs9ErhkESZmkke2" : {
+      "id_User" : "CzRsjOTmf9Qumqs9ErhkESZmkke2",
+      "imageUrl" : "https://scontent.xx.fbcdn.net/v/t1.0-1/p100x100/21430348_1636024076431946_7265396762728228322_n.jpg?oh=fb1a9e5f6303e613f9cdc69ca25c3c8a&oe=5A6B32E9",
+      "name" : "Jirapinya Eamsangchanchai"
+    },
+    "agishdnwogwGyownGOF" : {
+      "id_User" : "agishdnwogwGyownGOF",
+      "imageUrl" : "https://www.allkpop.com/upload/2017/07/af_org/30203827/lee-jong-suk.jpg",
+      "name" : "Jong Suk"
+    },
+    "gPuIQfoMzoRPVrNCWYC5L9x81X02" : {
+      "id_User" : "gPuIQfoMzoRPVrNCWYC5L9x81X02",
+      "imageUrl" : "https://scontent.xx.fbcdn.net/v/t1.0-1/p100x100/11666109_813939508721688_2535694745102888144_n.jpg?oh=7e196591cc1ebde7937111830390c0b0&oe=5A8C0DBC",
+      "name" : "B'Bell Kung Desu"
+    },
+    "guiflddysgupyhigFFEJur" : {
+      "id_User" : "guiflddysgupyhigFFEJur",
+      "imageUrl" : "https://6.viki.io/image/699ff3689c254f09a6a4554d017549fa.jpeg?x=b&a=0x0&s=460x268&e=t&f=t&cb=1",
+      "name" : "Suzy"
+    },
+    "yigdtoourdnFSHiurg" : {
+      "id_User" : "yigdtoourdnFSHiurg",
+      "imageUrl" : "http://dr.lnwfile.com/_/dr/_raw/ym/ow/4t.jpg",
+      "name" : "Sailor Moon"
     }
+}
 ```
