@@ -87,6 +87,7 @@
       "userID: guiflddysgupyhigFFEJur" : "join"
     }
   }
+}
 ```
 2. ใช้เพื่อดึงข้อมูล Companions ทั้งหมด
 - URL: https://unify-938ee.firebaseio.com/companions.json<br>
@@ -120,6 +121,7 @@
       "status" : "join"
     }
   }
+}
 ```
 3. ใช้เพื่อดึงข้อมูล Users ทั้งหมด
 - URL: https://unify-938ee.firebaseio.com/users.json<br>
