@@ -154,16 +154,6 @@
       "id_User" : "gPuIQfoMzoRPVrNCWYC5L9x81X02",
       "imageUrl" : "https://scontent.xx.fbcdn.net/v/t1.0-1/p100x100/11666109_813939508721688_2535694745102888144_n.jpg?oh=7e196591cc1ebde7937111830390c0b0&oe=5A8C0DBC",
       "name" : "B'Bell Kung Desu"
-    },
-    "guiflddysgupyhigFFEJur" : {
-      "id_User" : "guiflddysgupyhigFFEJur",
-      "imageUrl" : "https://6.viki.io/image/699ff3689c254f09a6a4554d017549fa.jpeg?x=b&a=0x0&s=460x268&e=t&f=t&cb=1",
-      "name" : "Suzy"
-    },
-    "yigdtoourdnFSHiurg" : {
-      "id_User" : "yigdtoourdnFSHiurg",
-      "imageUrl" : "http://dr.lnwfile.com/_/dr/_raw/ym/ow/4t.jpg",
-      "name" : "Sailor Moon"
     }
 }
 ```
