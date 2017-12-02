@@ -46,10 +46,44 @@
 ## ![](https://github.com/jirpinya/final_project_android/blob/master/screenshot/Invite%20Friend.png)
 
 ## API
-### FIREBASE
-1. ใช้เพื่อดึงข้อมูล Trip ทั้งหมด
+### # FACEBOOK 
+ใช้ในการ Login เข้าสู่ระบบ
+```java
+    loginButton = (LoginButton) findViewById(R.id.login_button);
+    loginButton.setReadPermissions(Collections.singletonList("email"));
+
+    loginButton.registerCallback(callbackManager, new FacebookCallback<LoginResult>() {
+        @Override
+        public void onSuccess(LoginResult loginResult) {
+            handleFacebookAccessToken(loginResult.getAccessToken());
+        }
+
+        @Override
+        public void onCancel() {}
+
+        @Override
+        public void onError(FacebookException e) {}
+    });
+```
+### # FIREBASE
+**1. ใช้ในการ Authentication**
+```java
+    firebaseAuth = FirebaseAuth.getInstance();
+    firebaseAuthListener = new FirebaseAuth.AuthStateListener() {
+        @Override
+        public void onAuthStateChanged(@NonNull FirebaseAuth firebaseAuth) {
+            FirebaseUser user = firebaseAuth.getCurrentUser();
+            if (user != null) {
+                addUser(user);
+                goAllTripActivity();
+            }
+        }
+    };
+```
+
+**2. ใช้ในจัดการกับ Realtime Database**<br><br>
+2.1 ข้อมูล Trip ทั้งหมด
 - URL: https://unify-938ee.firebaseio.com/trips.json<br>
-- Request example :<br>
 - Response example :
 ```json
 {
@@ -89,9 +123,8 @@
   }
 }
 ```
-2. ใช้เพื่อดึงข้อมูล Companions ทั้งหมด
+2.2. ข้อมูล Companions ทั้งหมด
 - URL: https://unify-938ee.firebaseio.com/companions.json<br>
-- Request example :<br>
 - Response example :
 ```json
 {
@@ -115,9 +148,8 @@
   }
 }
 ```
-3. ใช้เพื่อดึงข้อมูล Users ทั้งหมด
+2.3. ข้อมูล Users ทั้งหมด
 - URL: https://unify-938ee.firebaseio.com/users.json<br>
-- Request example :<br>
 - Response example :
 ```json
 {
@@ -138,6 +170,35 @@
       "name" : "Jirapinya Eamsangchanchai"
     }
 }
+```
+
+### # Google Map
+ใช้ในการ Pick Location
+```java
+private void initMap(View rootView) {
+        MapView mMapView = rootView.findViewById(R.id.map);
+        if (mMapView !=null){
+            mMapView.onCreate(null);
+            mMapView.onResume();
+            mMapView.getMapAsync(this);
+        }
+    }
+
+    @Override
+    public void onMapReady(GoogleMap googleMap) {
+        mGoogleMap = googleMap;
+        googleMap.setMapType(GoogleMap.MAP_TYPE_NORMAL);
+
+        if(latitude != null & longitude != null) {
+            goToLocation(lat, lng);
+        }
+    }
+
+    private void goToLocation(double lat, double lng) {
+        mGoogleMap.addMarker(new MarkerOptions().position(new LatLng(lat, lng)));
+        CameraPosition Liberty = CameraPosition.builder().target(newLatLng(lat,lng)).zoom(16).bearing(0).tilt(45).build();
+        mGoogleMap.moveCamera(CameraUpdateFactory.newCameraPosition(Liberty));
+    }
 ```
 ## Link APK
 https://drive.google.com/file/d/1OfxOtBfMJUU1q1dmjgKB4_moqYTIWUcG/view?usp=sharing
