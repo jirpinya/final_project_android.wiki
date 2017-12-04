@@ -206,7 +206,7 @@ private void initMap(View rootView) {
 Video ประกอบด้วย Functions + User Reviews + Monkey<br><br>
 ![](https://github.com/jirpinya/final_project_android/blob/master/screenshot/video%20screenshot.png)
 ## PLAYSTORE
-https://play.google.com/store/apps/details?id=jirapinya58070014.kmitl.unify<br>
+https://play.google.com/store/apps/details?id=jirapinya58070014.kmitl.unify<br><br>
 ![](https://github.com/jirpinya/final_project_android/blob/master/screenshot/playstore.png)
 
 ## Link APK
