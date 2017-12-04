@@ -173,17 +173,52 @@
 ```
 
 ### # Google Map
+**1. URL Google Map APIs**: https://developers.google.com/maps/<br>
+**2. URL Google Places API**: https://developers.google.com/places/android-api/placepicker
+
 ใช้ในการ Pick Location
 ```java
-private void initMap(View rootView) {
-        MapView mMapView = rootView.findViewById(R.id.map);
-        if (mMapView !=null){
-            mMapView.onCreate(null);
-            mMapView.onResume();
-            mMapView.getMapAsync(this);
+
+    //Request ไปยัง Google Places API
+    private void PlacePicker(){
+            PlacePicker.IntentBuilder builder = new PlacePicker.IntentBuilder();
+            Intent intent;
+            try {
+                intent = builder.build((Activity) getContext());
+                startActivityForResult(intent,PLACE_PICKER_REQUEST);
+            } catch (GooglePlayServicesRepairableException e) {
+                e.printStackTrace();
+            } catch (GooglePlayServicesNotAvailableException e) {
+                e.printStackTrace();
+            }
+    }
+
+    //รับค่าจาก Google Places API 
+    @Override
+    public void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+
+        //pickMap
+        if(requestCode == PLACE_PICKER_REQUEST)
+        {
+            if(resultCode == RESULT_OK){
+                Place place = PlacePicker.getPlace(data,getContext());
+                //nameLocation
+                String nameLocation = String.valueOf(place.getName());
+                pickLocation.setText(nameLocation);
+
+                //address
+                lat = place.getLatLng().latitude;
+                lng = place.getLatLng().longitude;
+                goToLocation(lat, lng);
+
+                latitude = Double.toString(lat);
+                longitude = Double.toString(lng);
+            }
         }
     }
 
+    //การรับค่าจาก Google Map APIs 
     @Override
     public void onMapReady(GoogleMap googleMap) {
         mGoogleMap = googleMap;
@@ -194,12 +229,17 @@ private void initMap(View rootView) {
         }
     }
 
+    //Mark location
     private void goToLocation(double lat, double lng) {
         mGoogleMap.addMarker(new MarkerOptions().position(new LatLng(lat, lng)));
         CameraPosition Liberty = CameraPosition.builder().target(newLatLng(lat,lng)).zoom(16).bearing(0).tilt(45).build();
         mGoogleMap.moveCamera(CameraUpdateFactory.newCameraPosition(Liberty));
     }
 ```
+## TESTING
+**- Unit Testing**<br>
+ทำการเช็ค Input ในหน้า Add New Trip หรือ Edit Trip ว่ามีคุณสมบัติที่ไม่ถูกต้องหรือไม้ ได้แก่ NameTrip, Description, Time, Date และ Location<br><br>
+![](https://github.com/jirpinya/final_project_android/blob/master/screenshot/Unit%20Testing.png)
 ## VIDEO
 
 **LINK:** [UNIFY [Final_project] Video](https://youtu.be/Z4lNhqRPAeE?list=PLSVEMlz7Tustn0GuuWxpyEr8Zql2lGJ5u)<br>
