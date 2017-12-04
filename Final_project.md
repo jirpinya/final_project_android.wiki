@@ -238,8 +238,14 @@
 ```
 ## TESTING
 **- Unit Testing**<br>
-ทำการเช็ค Input ในหน้า Add New Trip หรือ Edit Trip ว่ามีคุณสมบัติที่ไม่ถูกต้องหรือไม้ ได้แก่ NameTrip, Description, Time, Date และ Location<br><br>
+ทำการตรวจสอบ Input ในหน้า Add New Trip หรือ Edit Trip ว่ามีคุณสมบัติที่ไม่ถูกต้องหรือไม้ ได้แก่ NameTrip, Description, Time, Date และ Location<br><br>
 ![](https://github.com/jirpinya/final_project_android/blob/master/screenshot/Unit%20Testing.png)
+
+**- UI testing**<br>
+ทำการทดสอบการ Login เข้าสู่ระบบ → สร้าง Trip → ดูข้อมูล Trip → แก้ไข Trip → ลบ Trip → Logout ออกจากระบบ<br>
+Video: https://www.youtube.com/watch?v=W508n68r8tc
+![](https://github.com/jirpinya/final_project_android/blob/master/screenshot/espresso.jpg)
+
 ## VIDEO
 
 **LINK:** [UNIFY [Final_project] Video](https://youtu.be/Z4lNhqRPAeE?list=PLSVEMlz7Tustn0GuuWxpyEr8Zql2lGJ5u)<br>
