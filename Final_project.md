@@ -48,6 +48,7 @@
 ## API
 ### # FACEBOOK 
 ใช้ในการ Login เข้าสู่ระบบ
+- URL: https://developers.facebook.com/docs/facebook-login/android
 ```java
     loginButton = (LoginButton) findViewById(R.id.login_button);
     loginButton.setReadPermissions(Collections.singletonList("email"));
@@ -67,6 +68,7 @@
 ```
 ### # FIREBASE
 **1. ใช้ในการ Authentication**
+- URL: https://firebase.google.com/docs/auth/android/facebook-login
 ```java
     firebaseAuth = FirebaseAuth.getInstance();
     firebaseAuthListener = new FirebaseAuth.AuthStateListener() {
