@@ -250,7 +250,7 @@ Video: https://www.youtube.com/watch?v=W508n68r8tc
 
 ## VIDEO
 
-**LINK:** [UNIFY [Final_project] Video](https://youtu.be/Z4lNhqRPAeE?list=PLSVEMlz7Tustn0GuuWxpyEr8Zql2lGJ5u)<br>
+**LINK:** [UNIFY [Final_project] Video](https://www.youtube.com/watch?v=Z4lNhqRPAeE)<br>
 Video ประกอบด้วย Functions + User Reviews + Monkey<br><br>
 ![](https://github.com/jirpinya/final_project_android/blob/master/screenshot/video%20screenshot.png)
 ## PLAYSTORE
